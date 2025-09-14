@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Twinkle</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    overflow-y: auto;
+  }
+
+  .active {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  h1 {
+    font-size: 4vw;
+    color: #ff69b4;
+    text-shadow: 1px 1px 3px #ffb6c1;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  button {
+    padding: 8px 16px;
+    font-size: 2.5vw;
+    color: white;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ff85c1;
+    transform: scale(1.05);
+  }
+
+  .sections {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .section {
+    background-color: #ffb6c1;
+    border-radius: 15px;
+    padding: 15px;
+    width: 40%;
+    min-width: 180px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.3s;
+    position: relative;
+  }
+
+  .section:hover {
+    transform: scale(1.02);
+  }
+
+  .section h2 {
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: 3vw;
+  }
+
+  .section .content {
+    display: none;
+    margin-top: 10px;
+    text-align: left;
+    color: #fff;
+    font-size: 2vw;
+  }
+
+  .section.active .content {
+    display: block;
+  }
+
+  .section img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: #ff69b4;
+    transform: rotate(-45deg);
+    animation: float 6s infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: #ff69b4;
+    border-radius: 50%;
+  }
+
+  .heart::before { top: -6px; left: 0; }
+  .heart::after { left: 6px; top: 0; }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+    100% { transform: translateY(-600px) rotate(-45deg); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 6vw; }
+    button { font-size: 3.5vw; padding: 6px 12px; }
+    .section { width: 90%; padding: 12px; }
+    .section h2 { font-size: 4.5vw; }
+    .section .content { font-size: 3.5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- First Page -->
+<div id="firstPage" class="page active">
+  <h1>Happy Birthday Twinkle 🎉</h1>
+  <button onclick="showSecondPage()">Click Here</button>
+</div>
+
+<!-- Second Page -->
+<div id="secondPage" class="page">
+  <h1>Special Wishes for You 🎈</h1>
+  <div class="sections">
+    <div class="section" onclick="toggleSection(this)">
+      <h2>Aman</h2>
+      <div class="content">
+        <img src="https://via.placeholder.com/300x200?text=Aman" alt="Aman Image">
+        <p>Twinkle, you bring so much joy and laughter. Happy Birthday! 🥳</p>
+      </div>
+    </div>
+    <div class="section" onclick="toggleSection(this)">
+      <h2>Tejaswita</h2>
+      <div class="content">
+        <img src="https://via.placeholder.com/300x200?text=Tejaswita" alt="Tejaswita Image">
+        <p>May your day be as bright and beautiful as your smile! 🌸</p>
+      </div>
+    </div>
+    <div class="section" onclick="toggleSection(this)">
+      <h2>Aqsa</h2>
+      <div class="content">
+        <!-- This image is loaded from the same folder as the HTML file -->
+        <img src="pic/pic.1.jpg" alt="aqsatwinkle">
+        <p>Hey Twinkle aka Twinkiee 💖 It’s crazy to think that we’ve known each other for a year now. It actually took us a few months to start talking properly. But looking back, I’m really glad that happened, because now you’ve become one of my closest friends. Most probably a year now, we've shared talks, laughs and moments I could cherish for a lifetime... You know how I see you in my life as... as a twinkling little star ✨💫🌸 cuz you've made things shine and brighter for me in moments I thought I was losing hope. It's not about how long we've known each other, it's the bond we've created that I adore. 💗💞 Here's to more memories, inside jokes and a friendship that stays stronger than the people who wish to escape the bermuda triangle 🥹😂 Love you and wish you a very happy birthday 💓💞🫶🏻</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSecondPage() {
+  const first = document.getElementById('firstPage');
+  const second = document.getElementById('secondPage');
+  first.style.opacity = 0;
+  setTimeout(() => {
+    first.classList.remove('active');
+    second.classList.add('active');
+    second.style.opacity = 1;
+  }, 1000);
+}
+
+function toggleSection(element) {
+  element.classList.toggle('active');
+}
+
+for(let i=0; i<15; i++) {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+  heart.style.width = heart.style.height = (6 + Math.random() * 10) + 'px';
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
